@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In - Inkwell</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --paper: #f4ecdc;
+      --ink: #2a241d;
+      --ink-soft: #5b5141;
+      --green: #1f4636;
+      --green-soft: #e3ece4;
+      --gold: #c89b3c;
+      --coral: #c75b39;
+      --line: #d8cbb0;
+      --ok: #2c734f;
+    }
+    
+    body {
+      font-family: "Spectral", Georgia, serif;
+      background: linear-gradient(135deg, var(--green) 0%, #163528 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    
+    .auth-container {
+      background: var(--paper);
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      width: 100%;
+      max-width: 420px;
+      padding: 40px;
+    }
+    
+    .auth-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .auth-header h1 {
+      font-family: "Fraunces", serif;
+      font-size: 1.8rem;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    
+    .auth-header p {
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+    
+    .form-group {
+      margin-bottom: 20px;
+    }
+    
+    label {
+      display: block;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+    
+    input, select {
+      width: 100%;
+      padding: 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 10px;
+      font-family: "Spectral", serif;
+      font-size: 1rem;
+      color: var(--ink);
+      background: #fffdf6;
+      transition: border-color 0.3s;
+    }
+    
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+    
+    .btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 10px;
+      font-family: "Spectral", serif;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .btn-primary {
+      background: var(--gold);
+      color: #27210f;
+      margin-top: 10px;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(200,155,60,.3);
+    }
+    
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .toggle-form {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      font-size: 0.9rem;
+    }
+    
+    .toggle-form a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    
+    .toggle-form a:hover {
+      text-decoration: underline;
+    }
+    
+    .error {
+      color: var(--coral);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+    }
+    
+    .error.show {
+      display: block;
+    }
+    
+    .success {
+      color: var(--ok);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      display: none;
+    }
+    
+    .success.show {
+      display: block;
+    }
+    
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255,255,255,.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-right: 8px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .role-selector {
+      display: none;
+      margin-bottom: 20px;
+    }
+    
+    .role-selector.show {
+      display: block;
+    }
+    
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: var(--green);
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    
+    .back-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <a href="landing.html" class="back-link">← Back to home</a>
+    
+    <div class="auth-header">
+      <h1 id="formTitle">Sign In</h1>
+      <p id="formSubtitle">Welcome back to Inkwell</p>
+    </div>
+
+    <form id="authForm">
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required>
+        <div class="error" id="emailError"></div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+        <div class="error" id="passwordError"></div>
+      </div>
+
+      <!-- Name (Signup only) -->
+      <div class="form-group" id="nameGroup" style="display: none;">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" name="fullname" placeholder="Your name">
+        <div class="error" id="nameError"></div>
+      </div>
+
+      <!-- Role (Signup only) -->
+      <div class="role-selector" id="roleSelector">
+        <label for="role">I am a:</label>
+        <select id="role" name="role" required>
+          <option value="student">Student</option>
+          <option value="teacher">Teacher</option>
+          <option value="parent">Parent</option>
+        </select>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit" class="btn btn-primary" id="submitBtn">
+        <span id="submitText">Sign In</span>
+      </button>
+
+      <div class="error" id="generalError"></div>
+      <div class="success" id="successMsg"></div>
+    </form>
+
+    <!-- Toggle Form -->
+    <div class="toggle-form">
+      <span id="toggleText">Don't have an account? </span>
+      <a onclick="toggleForm()">Sign up here</a>
+    </div>
+  </div>
+
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Initialize
+    const isSignup = new URLSearchParams(window.location.search).get('mode') === 'signup';
+    if (isSignup) {
+      switchToSignup();
+    }
+  </script>
+</body>
+</html>

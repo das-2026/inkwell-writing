@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Setup - Inkwell</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --paper: #f4ecdc;
+      --ink: #2a241d;
+      --ink-soft: #5b5141;
+      --green: #1f4636;
+      --gold: #c89b3c;
+      --coral: #c75b39;
+      --line: #d8cbb0;
+      --ok: #2c734f;
+    }
+    
+    body {
+      font-family: "Spectral", Georgia, serif;
+      background: linear-gradient(135deg, var(--green) 0%, #163528 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+    }
+    
+    h1 {
+      font-family: "Fraunces", serif;
+      color: var(--green);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+    
+    .setup-steps {
+      margin-bottom: 30px;
+    }
+    
+    .step {
+      margin-bottom: 25px;
+      padding-bottom: 25px;
+      border-bottom: 1px solid var(--line);
+    }
+    
+    .step:last-child {
+      border-bottom: none;
+    }
+    
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    
+    .step-number {
+      width: 32px;
+      height: 32px;
+      background: var(--green);
+      color: var(--paper);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    
+    .step-number.done {
+      background: var(--ok);
+    }
+    
+    .step-title {
+      font-family: "Fraunces", serif;
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+    
+    .step-content {
+      margin-left: 42px;
+      font-size: 0.95rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+    
+    .step-content p {
+      margin-bottom: 10px;
+    }
+    
+    .form-group {
+      margin-bottom: 15px;
+    }
+    
+    label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 6px;
+      color: var(--ink-soft);
+    }
+    
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      font-family: "Spectral", serif;
+      font-size: 0.95rem;
+      color: var(--ink);
+    }
+    
+    input:focus {
+      outline: none;
+      border-color: var(--green);
+    }
+    
+    .button-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 25px;
+    }
+    
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 10px;
+      font-family: "Spectral", serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .btn-primary {
+      background: var(--gold);
+      color: #27210f;
+      grid-column: 1 / -1;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px rgba(200,155,60,.3);
+    }
+    
+    .btn-secondary {
+      background: var(--line);
+      color: var(--ink);
+    }
+    
+    .btn-secondary:hover {
+      background: #d0c5aa;
+    }
+    
+    .success-box {
+      background: #e8f5e9;
+      border-left: 4px solid var(--ok);
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 15px;
+      display: none;
+    }
+    
+    .success-box.show {
+      display: block;
+    }
+    
+    .success-box p {
+      color: var(--ok);
+      margin: 0;
+    }
+    
+    .info-box {
+      background: var(--green-soft);
+      padding: 12px;
+      border-radius: 8px;
+      margin: 10px 0;
+      font-size: 0.9rem;
+      color: var(--ink-soft);
+    }
+    
+    .info-box a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    .info-box a:hover {
+      text-decoration: underline;
+    }
+    
+    .skip-section {
+      text-align: center;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    
+    .skip-section a {
+      color: var(--green);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    
+    .skip-section a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>⚙️ Setup Inkwell</h1>
+    
+    <div class="setup-steps">
+      <!-- Step 1: Create Supabase Account -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-number" id="step1">1</div>
+          <div class="step-title">Create Supabase Account</div>
+        </div>
+        <div class="step-content">
+          <p>Visit <a href="https://supabase.com" target="_blank" style="color: var(--green); font-weight: 600;">supabase.com</a> and sign up for a free account.</p>
+          <div class="info-box">
+            💡 You can sign up with email, GitHub, or Google
+          </div>
+          <button class="btn btn-secondary" onclick="markStep(1)">Mark as Done</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Create Project -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-number" id="step2">2</div>
+          <div class="step-title">Create New Project</div>
+        </div>
+        <div class="step-content">
+          <p>In your Supabase dashboard, click "New Project" and fill in:</p>
+          <ul style="margin-left: 15px; margin-bottom: 10px;">
+            <li>Project name: <code style="background: #f0f0f0; padding: 2px 6px;">inkwell</code></li>
+            <li>Database password: (create a strong one)</li>
+            <li>Region: Choose closest to you</li>
+          </ul>
+          <p>Wait for initialization (2-5 minutes).</p>
+          <button class="btn btn-secondary" onclick="markStep(2)">Mark as Done</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Get API Keys -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-number" id="step3">3</div>
+          <div class="step-title">Copy API Keys</div>
+        </div>
+        <div class="step-content">
+          <p>In your Supabase project, go to Settings → API and copy:</p>
+          <ul style="margin-left: 15px; margin-bottom: 15px;">
+            <li><strong>Project URL</strong></li>
+            <li><strong>anon public key</strong></li>
+          </ul>
+          <div class="form-group">
+            <label for="url">Project URL</label>
+            <input type="url" id="url" placeholder="https://your-project.supabase.co">
+          </div>
+          <div class="form-group">
+            <label for="key">Anon Public Key</label>
+            <input type="password" id="key" placeholder="eyJhbGc...">
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 4: Setup Database Schema -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-number" id="step4">4</div>
+          <div class="step-title">Setup Database Schema</div>
+        </div>
+        <div class="step-content">
+          <p>In Supabase, go to SQL Editor → New query and paste the schema.</p>
+          <div class="info-box">
+            📋 <a href="SUPABASE_SETUP.md" target="_blank">View full schema in documentation</a>
+          </div>
+          <p>Click "Run" to execute. You should see "Query successful".</p>
+          <button class="btn btn-secondary" onclick="markStep(4)">Mark as Done</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Configure App -->
+      <div class="step">
+        <div class="step-header">
+          <div class="step-number" id="step5">5</div>
+          <div class="step-title">Configure App</div>
+        </div>
+        <div class="step-content">
+          <p>Enter your API keys below to configure the app.</p>
+          <div class="info-box">
+            🔒 Your keys are stored locally in your browser and never sent to our servers
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Configuration Form -->
+    <div style="background: var(--green-soft); padding: 20px; border-radius: 12px; margin-bottom: 20px;">
+      <h3 style="font-family: 'Fraunces', serif; color: var(--green); margin-bottom: 15px;">Configure Supabase</h3>
+      
+      <div class="form-group">
+        <label for="configUrl">Project URL</label>
+        <input type="url" id="configUrl" placeholder="https://your-project.supabase.co" required>
+      </div>
+      
+      <div class="form-group">
+        <label for="configKey">Anon Public Key</label>
+        <input type="password" id="configKey" placeholder="eyJhbGc..." required>
+      </div>
+
+      <div class="success-box" id="successMsg">
+        <p>✓ Configuration saved! Ready to use.</p>
+      </div>
+
+      <div class="button-group">
+        <button class="btn btn-secondary" onclick="clearForm()">Clear</button>
+        <button class="btn btn-primary" onclick="saveConfig()">Save Configuration</button>
+      </div>
+    </div>
+
+    <!-- Skip or Go to App -->
+    <div class="skip-section">
+      <p style="margin-bottom: 10px; color: var(--ink-soft);">Already configured?</p>
+      <a href="landing.html">← Back to Home</a> | 
+      <a href="auth.html">Go to Sign In →</a>
+    </div>
+  </div>
+
+  <script>
+    // Load saved config
+    window.addEventListener('load', () => {
+      const savedUrl = localStorage.getItem('supabase_url');
+      const savedKey = localStorage.getItem('supabase_key');
+      
+      if (savedUrl) document.getElementById('configUrl').value = savedUrl;
+      if (savedKey) document.getElementById('configKey').value = savedKey;
+    });
+
+    function markStep(step) {
+      const el = document.getElementById(`step${step}`);
+      el.textContent = '✓';
+      el.classList.add('done');
+    }
+
+    function saveConfig() {
+      const url = document.getElementById('configUrl').value.trim();
+      const key = document.getElementById('configKey').value.trim();
+
+      if (!url || !key) {
+        alert('Please fill in both Project URL and Anon Public Key');
+        return;
+      }
+
+      if (!url.includes('supabase.co')) {
+        alert('Invalid Project URL. Should be like: https://xxxxx.supabase.co');
+        return;
+      }
+
+      if (key.length < 20) {
+        alert('Anon Public Key seems too short. Please check it.');
+        return;
+      }
+
+      localStorage.setItem('supabase_url', url);
+      localStorage.setItem('supabase_key', key);
+
+      markStep(5);
+      document.getElementById('successMsg').classList.add('show');
+
+      setTimeout(() => {
+        alert('✓ Setup complete! You can now sign up and start using Inkwell.');
+        window.location.href = 'auth.html?mode=signup';
+      }, 2000);
+    }
+
+    function clearForm() {
+      document.getElementById('configUrl').value = '';
+      document.getElementById('configKey').value = '';
+      document.getElementById('successMsg').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

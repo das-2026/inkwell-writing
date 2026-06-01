@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inkwell - Learn to Write Well</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,500&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    :root {
+      --paper: #f4ecdc;
+      --ink: #2a241d;
+      --ink-soft: #5b5141;
+      --green: #1f4636;
+      --green-2: #2c604a;
+      --green-soft: #e3ece4;
+      --gold: #c89b3c;
+      --coral: #c75b39;
+      --line: #d8cbb0;
+      --shadow: rgba(42,36,29,.16);
+    }
+    
+    body {
+      font-family: "Spectral", Georgia, serif;
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+    }
+    
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(244, 236, 220, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+      padding: 16px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .logo {
+      font-family: "Fraunces", serif;
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    
+    .logo svg {
+      width: 32px;
+      height: 32px;
+    }
+    
+    nav {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+    }
+    
+    .btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-family: "Spectral", serif;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-block;
+    }
+    
+    .btn-primary {
+      background: var(--gold);
+      color: #27210f;
+      box-shadow: 0 8px 16px rgba(200, 155, 60, 0.3);
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(200, 155, 60, 0.4);
+    }
+    
+    .btn-ghost {
+      background: transparent;
+      color: var(--green);
+      border: 2px solid var(--green);
+    }
+    
+    .btn-ghost:hover {
+      background: var(--green-soft);
+    }
+    
+    main {
+      padding-top: 80px;
+    }
+    
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, var(--green) 0%, #163528 100%);
+      color: var(--paper);
+      padding: 120px 40px;
+      text-align: center;
+    }
+    
+    .hero h1 {
+      font-family: "Fraunces", serif;
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+    
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 40px;
+      opacity: 0.95;
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .btn-light {
+      background: var(--paper);
+      color: var(--green);
+      font-weight: 700;
+    }
+    
+    .btn-light:hover {
+      background: #fff;
+      transform: translateY(-2px);
+    }
+    
+    /* Features Section */
+    .features {
+      padding: 80px 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .features h2 {
+      font-family: "Fraunces", serif;
+      font-size: 2.5rem;
+      text-align: center;
+      margin-bottom: 60px;
+      color: var(--ink);
+    }
+    
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 40px;
+    }
+    
+    .feature-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 40px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px var(--shadow);
+    }
+    
+    .feature-icon {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+    
+    .feature-card h3 {
+      font-family: "Fraunces", serif;
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      color: var(--green);
+    }
+    
+    .feature-card p {
+      color: var(--ink-soft);
+      line-height: 1.6;
+    }
+    
+    /* Stats Section */
+    .stats {
+      background: var(--green-soft);
+      padding: 60px 40px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 40px;
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    
+    .stat-item b {
+      display: block;
+      font-family: "Fraunces", serif;
+      font-size: 2.5rem;
+      color: var(--green);
+      margin-bottom: 8px;
+    }
+    
+    .stat-item small {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+    
+    /* CTA Section */
+    .cta {
+      background: linear-gradient(135deg, var(--green) 0%, #163528 100%);
+      color: var(--paper);
+      padding: 80px 40px;
+      text-align: center;
+    }
+    
+    .cta h2 {
+      font-family: "Fraunces", serif;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+    }
+    
+    .cta p {
+      font-size: 1.1rem;
+      margin-bottom: 40px;
+      opacity: 0.95;
+    }
+    
+    /* Footer */
+    footer {
+      background: var(--ink);
+      color: var(--paper);
+      padding: 40px;
+      text-align: center;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+    
+    @media (max-width: 768px) {
+      header {
+        padding: 12px 20px;
+      }
+      
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+      
+      .hero {
+        padding: 80px 20px;
+      }
+      
+      .features {
+        padding: 40px 20px;
+      }
+      
+      .cta {
+        padding: 60px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="home.html" class="logo">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>
+      </svg>
+      Inkwell
+    </a>
+    <nav>
+      <a href="#features" style="color: var(--ink-soft); text-decoration: none;">Features</a>
+      <a href="#how-it-works" style="color: var(--ink-soft); text-decoration: none;">How it Works</a>
+      <a href="home.html" class="btn btn-ghost">← Back</a>
+      <a href="auth.html" class="btn btn-ghost">Sign In</a>
+      <a href="auth.html?mode=signup" class="btn btn-primary">Get Started</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>Become a Confident Writer ✍️</h1>
+      <p>Learn step by step with guided lessons, practice tasks, AI feedback, and offline access. Master writing from sentences to essays.</p>
+      <div class="hero-buttons">
+        <a href="auth.html?mode=signup" class="btn btn-light">Start Learning Free</a>
+        <a href="#features" class="btn" style="background: rgba(255,255,255,.2); color: var(--paper); border: 2px solid var(--paper);">Learn More</a>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+      <h2>Why Inkwell?</h2>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">📚</div>
+          <h3>Structured Learning</h3>
+          <p>4 progressive modules from strong sentences to full essays. Each module teaches one core concept deeply.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">✏️</div>
+          <h3>Active Practice</h3>
+          <p>Don't just read — rewrite, find main points, build from points, and answer questions. Learn by doing.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">🤖</div>
+          <h3>AI Feedback</h3>
+          <p>Get instant, personalized feedback from Claude on your essays. Learn what works and why.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">🎧</div>
+          <h3>Audio Learning</h3>
+          <p>Listen to every lesson with natural narration. Learn while you commute or offline.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Track Progress</h3>
+          <p>See your progress across all modules. Know exactly where you are on your writing journey.</p>
+        </div>
+        
+        <div class="feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Your Data is Safe</h3>
+          <p>Secure authentication. Your writing progress and preferences are encrypted and private.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+      <div class="stat-item">
+        <b>4</b>
+        <small>Core Modules</small>
+      </div>
+      <div class="stat-item">
+        <b>32+</b>
+        <small>Interactive Slides</small>
+      </div>
+      <div class="stat-item">
+        <b>100+</b>
+        <small>Practice Tasks</small>
+      </div>
+      <div class="stat-item">
+        <b>AI</b>
+        <small>Powered Feedback</small>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+      <h2>Ready to Write Better?</h2>
+      <p>Join students learning to write with confidence today.</p>
+      <a href="auth.html?mode=signup" class="btn btn-light" style="padding: 14px 40px; font-size: 1.1rem;">Start Your Free Account</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Inkwell. Learn to write well. Built for students in Ghana and beyond.</p>
+  </footer>
+</body>
+</html>
